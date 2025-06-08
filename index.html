@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Codex</title>
+
+<!-- Favicon neon >_ base64 PNG -->
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABTklEQVRYR+2WzQ2DMAxF39kFDoGw4KYYwtkFOOY6QxCKc2A0qOg8dHEi7ml0Z/kRKxgXv95cbJ3L9rqQk3gELKAE7Vb8q9Pc0C3AAc7XjsVvsOwAyf3RZRRJtUtOZQAfU0uLYAtVrva4zPcQqAnmAM9ywD9w5JChqL5Wk7LIF4vAFSCCXg+ACCKHbhvM8kKg1wcQhEKzwdHxQSkA1RYEIAc5AjF8oOCEkh0Hg7y6Zh6Z9GuClbAqBEdvc9aS4XbAgWZVL7DzAAtIWyTcM+DxoLZCZCTBQAyS8gS75k4I2FtqHnEAjN/hXBJH6ljZBqFLjkDS4rLg8hQCiOa5lF8KKZvUBVheQu5JDc1dOEY0JH2tRnZ5Uz4GwRe+iiN9DBfISifYuPAEshU2HyAx0zMqT1CWbbiaXw4jVTPBA/xj7zpI+z9zqP6Az8G5ntrp6AqAvVsEj9JdKz8E28F69nsdQjsHqIwAAAABJRU5ErkJggg==" />
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #111;
+    color: #fff;
+    overflow: hidden;
+    transition: background 0.5s ease;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #222;
+    border-bottom: 2px solid #333;
+  }
+  .title-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon {
+    font-family: monospace;
+    font-size: 26px;
+    color: cyan;
+    user-select: none;
+    cursor: pointer;
+    text-shadow: 0 0 8px cyan;
+  }
+  .logo {
+    font-size: 24px;
+    cursor: pointer;
+    user-select: none;
+    font-family: monospace;
+  }
+  .logo span:nth-child(1) { color: cyan; }
+  .logo span:nth-child(2) { color: yellow; }
+  .logo span:nth-child(3) { color: red; }
+  .logo span:nth-child(4) { color: orange; }
+  .logo span:nth-child(5) { color: limegreen; }
+  .nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 60px;
+  }
+  .nav-buttons button,
+  .action-buttons button,
+  .settings-btn {
+    padding: 8px 16px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+  }
+  .nav-buttons button:hover,
+  .action-buttons button:hover,
+  .settings-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px cyan;
+  }
+  .start-btn {
+    animation: splash 1s ease forwards;
+  }
+  @keyframes splash {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); box-shadow: 0 0 30px cyan, 0 0 60px cyan; }
+    100% { transform: scale(1); box-shadow: 0 0 20px cyan; }
+  }
+  .settings-btn {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+  }
+  .editor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+  }
+  .editor textarea {
+    width: 90%;
+    height: 200px;
+    margin: 10px 0;
+    background: #000;
+    border: 2px solid #444;
+    color: white;
+    font-family: monospace;
+    font-size: 14px;
+    padding: 10px;
+    animation: rainbowText 5s linear infinite;
+  }
+  @keyframes rainbowText {
+    0% { color: red; }
+    25% { color: yellow; }
+    50% { color: lime; }
+    75% { color: cyan; }
+    100% { color: red; }
+  }
+  .loading {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 80px;
+    height: 80px;
+    margin-left: -40px;
+    margin-top: -40px;
+    border: 6px solid cyan;
+    border-top: 6px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes rainbowBG {
+    0% { background: red; }
+    20% { background: orange; }
+    40% { background: yellow; }
+    60% { background: green; }
+    80% { background: blue; }
+    100% { background: violet; }
+  }
+  .action-buttons {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="title-container">
+      <div class="logo-icon" id="logoIcon">&gt;_</div>
+      <div class="logo" id="logo">
+        <span>C</span><span>O</span><span>D</span><span>E</span><span>X</span>
+      </div>
+    </div>
+    <button class="settings-btn" onclick="openSettings()">Settings</button>
+  </header>
+  <div class="nav-buttons">
+    <button onclick="setEditor('html')">HTML</button>
+    <button onclick="setEditor('css')">CSS</button>
+    <button onclick="setEditor('js')">JS</button>
+    <button onclick="setEditor('java')">Java</button>
+  </div>
+  <div class="editor">
+    <textarea id="code"></textarea>
+  </div>
+  <div class="action-buttons">
+    <button class="start-btn" onclick="startCode()">Start</button>
+    <button onclick="clearCode()">Clear</button>
+    <button onclick="saveCode()">Save</button>
+    <button onclick="insertTemplate()">Insert Template</button>
+  </div>
+  <div class="loading" id="loading"></div>
+
+<script>
+  // Editor content for different languages
+  const templates = {
+    html: '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<title>Sample HTML</title>\n</head>\n<body>\nHello World!\n</body>\n</html>',
+    css: 'body {\n  background-color: #111;\n  color: white;\n}',
+    js: 'console.log("Hello, world!");',
+    java: 'public class HelloWorld {\n  public static void main(String[] args) {\n    System.out.println("Hello World");\n  }\n}'
+  };
+
+  let currentEditor = 'html';
+  const codeArea = document.getElementById('code');
+  const loading = document.getElementById('loading');
+
+  function setEditor(lang) {
+    currentEditor = lang;
+    codeArea.value = templates[lang] || '';
+  }
+
+  // Load default editor content
+  setEditor(currentEditor);
+
+  // Actions
+  function startCode() {
+    loading.style.display = 'block';
+    setTimeout(() => {
+      loading.style.display = 'none';
+      if (currentEditor === 'html') {
+        const newWindow = window.open();
+        newWindow.document.write(codeArea.value);
+        newWindow.document.close();
+      } else if (currentEditor === 'js') {
+        try {
+          eval(codeArea.value);
+        } catch (e) {
+          alert('Error in JS code: ' + e.message);
+        }
+      } else {
+        alert('Start action only implemented for HTML and JS editors.');
+      }
+    }, 1500);
+  }
+
+  function clearCode() {
+    if(confirm('Clear the code?')) {
+      codeArea.value = '';
+    }
+  }
+
+  function saveCode() {
+    const blob = new Blob([codeArea.value], {type: 'text/plain'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = currentEditor + '_code.txt';
+    a.click();
+  }
+
+  function insertTemplate() {
+    if(confirm('Insert template for ' + currentEditor + '? This will overwrite current content.')) {
+      codeArea.value = templates[currentEditor];
+    }
+  }
+
+  // Settings placeholder
+  function openSettings() {
+    alert('Settings dialog not implemented yet.');
+  }
+
+  // Logo click easter egg
+  let clickCount = 0;
+  const logoIcon = document.getElementById('logoIcon');
+  logoIcon.addEventListener('click', () => {
+    clickCount++;
+    if (clickCount === 5) {
+      alert('You found the secret >_!');
+      clickCount = 0;
+    }
+  });
+</script>
+
+</body>
+</html>
